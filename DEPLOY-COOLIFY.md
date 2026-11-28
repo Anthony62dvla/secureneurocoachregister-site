@@ -20,7 +20,8 @@ Add an **A record** `neurocoach-test` (for `laneai.co.uk`) pointing to `187.77.9
 
 ## Part C. Create the app in Coolify
 
-1. Coolify > **Projects** > your project > **+ New** > **Private Repository (with GitHub App)**.
+0. (Once only, done 28 November 2026) Connect GitHub: **Integrations > Sources > + Add**, name `laneai-github`, System wide off, untick Pull request previews, **Continue**, **Register With GitHub**, install on only the selected repositories.
+1. Coolify > **Projects** > **LaneAI Internal** > **production** > **+ New Resource** > **Git Repository (with GitHub App)** (Coolify v4.7.9 wording; not the Deploy Key option).
 2. Choose `secureneurocoachregister-site`, branch `main`.
 3. **Build Pack:** choose **Docker Compose** (not Nixpacks, not Dockerfile). Compose file: `/docker-compose.yml`.
 4. Under the `wordpress` service, set **Domains** to `https://neurocoach-test.laneai.co.uk`.
