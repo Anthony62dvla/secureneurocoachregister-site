@@ -1,0 +1,26 @@
+.ncr-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.6;background:#f0f0f1;color:#50575e;white-space:nowrap}
+.ncr-badge--pending{background:#fcf0d8;color:#7a4f00}
+.ncr-badge--awaiting_dbs{background:#e5eefc;color:#1d4f91}
+.ncr-badge--approved{background:#dff3e5;color:#1a6b37}
+.ncr-badge--rejected{background:#fbe3e2;color:#9b1c17}
+.ncr-badge--suspended{background:#ececec;color:#555}
+.ncr-overdue{color:#b32d2e;font-weight:600}
+.ncr-review-status{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:0}
+.ncr-checks{margin:0 0 12px}
+.ncr-checks li{margin:0 0 8px}
+.ncr-checks label{display:flex;gap:6px;align-items:flex-start}
+.ncr-checks input{margin-top:2px}
+.ncr-checks small{display:block;margin-left:24px;color:#787c82}
+.ncr-decision{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #dcdcde;padding-top:12px}
+.ncr-decision .button-primary{flex:1 1 100%;text-align:center}
+.button.ncr-danger{color:#b32d2e;border-color:#b32d2e}
+.button.ncr-danger:hover{background:#b32d2e;color:#fff;border-color:#b32d2e}
+.ncr-callout-admin{background:#e5eefc;border-left:4px solid #2271b1;padding:8px 10px}
+.ncr-table{width:100%;border-collapse:collapse;margin-bottom:8px}
+.ncr-table th{width:180px;text-align:left;font-weight:600;padding:6px 10px 6px 0;vertical-align:top}
+.ncr-table td{padding:4px 0}
+#ncr_private h4,#ncr_profile h4{margin:18px 0 6px;padding-top:12px;border-top:1px solid #f0f0f1}
+.ncr-log{margin:0;max-height:260px;overflow:auto}
+.ncr-log li{padding:4px 0;border-bottom:1px solid #f0f0f1;margin:0}
+.ncr-log time{color:#787c82;display:inline-block;min-width:120px}
+.column-ncr_status{width:150px}.column-ncr_ref{width:150px}

@@ -1,0 +1,6 @@
+.DS_Store
+.env
+*.sql
+*.sql.gz
+uploads/
+ncr-private/
