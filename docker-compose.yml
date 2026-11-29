@@ -43,6 +43,8 @@ services:
       - MARIADB_ROOT_PASSWORD=${SERVICE_PASSWORD_ROOT}
     volumes:
       - db-data:/var/lib/mysql
+      # Nightly SQL dumps from the Coolify Scheduled Task (see DEPLOY-COOLIFY.md, Backups)
+      - db-dumps:/backups
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
@@ -53,3 +55,4 @@ volumes:
   wp-uploads:
   ncr-private:
   db-data:
+  db-dumps:

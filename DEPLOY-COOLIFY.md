@@ -55,3 +55,13 @@ Leave `SMTP_HOST` (smtp.hostinger.com) and `SMTP_PORT` (465) as they are. Email 
 ## Part G. Cutover (only with the founder's approval)
 
 Turn on Coolify database backups, untick "Discourage search engines", change the domain to `https://secureneurocoachregister.org` (and `www`), change the Hostinger DNS A records for the domain to `187.77.98.205`, and update the WordPress site address. Claude will give exact steps at that time.
+
+## Backups
+
+Coolify's Backups page for a Docker Compose app only copies volumes. Copying a running database's files can give a broken copy, so a nightly SQL dump is made first:
+
+- Scheduled Task (the app > Scheduled Tasks): name `db-dump`, container `db`, frequency `0 2 * * *`, command:
+  `sh -c 'umask 077; MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb-dump -uroot --single-transaction --routines wordpress | gzip > /backups/wordpress-$(date +%a).sql.gz'`
+  (one file per weekday, so the last 7 days are kept).
+- Storage backups (the app > Backups): daily at 03:00 for `db-dumps`, `wp-uploads` and `ncr-private`.
+- Later: send backups off the server (S3-compatible storage in Coolify > Integrations > Storage), so a server failure does not lose them.
